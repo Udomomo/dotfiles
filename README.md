@@ -40,6 +40,13 @@ This repository also refers following files, so that you can write settings only
 - `~/.zsh.d/<file_name>.zsh`: used in `~/.zshrc`
 - `~/.gitconfig_private`: used in `.gitconfig`
 
+## private file
+In specific environments, some additional configurations may be required but cannot share them on repository.
+In that case, dotfiles recognize following files:
+
+- .zshrc: `~/.zsh.d/*.zsh`
+- .gitconfig: `~/.gitconfig-private`
+
 ## Apply patch
 - If you install dotfiles to the environment without git, use another script to get the update.
 
