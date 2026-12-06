@@ -32,7 +32,7 @@ apply_patch() {
 }
 
 link() {
-  mise dotfiles apply
+  mise dotfiles apply --force
 }
 
 apply_patch
