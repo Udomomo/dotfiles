@@ -15,4 +15,15 @@ jobs:
         uses: actions/checkout@v3
       - name: Init
         run: bash bin/init.sh
+      - name: Apply patch script
+        if: github.ref == 'refs/heads/master'
+        run: |
+          printf '\n<!-- apply_patch.sh CI fixture -->\n' >> README.md
+          grep -q 'apply_patch.sh CI fixture' README.md
+          bash bin/apply_patch.sh
+          if grep -q 'apply_patch.sh CI fixture' README.md; then
+            echo 'apply_patch.sh did not restore README.md'
+            exit 1
+          fi
+          git diff --exit-code -- README.md
 
