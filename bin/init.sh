@@ -17,6 +17,7 @@ download() {
   elif is_exists "wget"; then
     wget -O - "$tarball"
   fi | tar -xv
+  mkdir -p "$DOTFILE_PATH"
   mv dotfiles-master/* "$DOTFILE_PATH"
 }
 

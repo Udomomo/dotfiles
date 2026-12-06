@@ -27,3 +27,17 @@ jobs:
           fi
           git diff --exit-code -- README.md
 
+  apply_without_checkout:
+    name: Apply dotfiles without checkout
+    runs-on: macos-latest
+    steps:
+      - name: Download installer
+        run: |
+          mkdir -p "$RUNNER_TEMP/no-repository"
+          curl -fsSL https://dotfiles.udomomo.dev -o "$RUNNER_TEMP/no-repository/init.sh"
+      - name: Run installer without a repository
+        run: |
+          cd "$RUNNER_TEMP/no-repository"
+          bash ./init.sh
+          test -f "$HOME/dotfiles/mise.toml"
+          test -L "$HOME/.config/mise/config.toml"
