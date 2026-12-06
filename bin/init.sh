@@ -20,7 +20,12 @@ download() {
 }
 
 link() {
-  make link
+  mise dotfiles apply
+}
+
+install_mise() {
+  curl -fsSL https://mise.run | sh
+  export PATH="$HOME/.local/bin:$PATH"
 }
 
 homebrew() {
@@ -41,10 +46,12 @@ deploy() {
   # Skip download if already cloned dotfiles repo via git command
   if [ -d "../.git" ]; then
     cd ../
+    install_mise
     link
     homebrew
   else
     download
+    install_mise
     link
     homebrew
   fi

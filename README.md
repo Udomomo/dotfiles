@@ -21,17 +21,11 @@ bash init.sh
   - deploy the change of dotfiles, without installing all packages again
   - install homebrew, so that dotfiles work correctly during the setup for a new laptop
 
-- After that, you can configure things with `make` command. See `Makefile` for available options.
+### Apply with mise
+- Apply dotfiles with `mise dotfiles apply` (or `mise dotfiles apply <target path>` for specific files).
+- Apply environment variables with `mise env`.
 
-### apply by mise (experimental)
-Currently following resources are managed by mise:
-- symlink
-  - `mise bootstrap dotfiles apply`
-  - `mise bootstrap dotfiles apply <target path>` to apply only specific files
-- envvar
-  - `mise env`
-
-mise file is located at `mise/config.toml`.
+The mise file is located at `mise/config.toml`.
 
 
 ## environment specific file
@@ -42,6 +36,7 @@ This repository also refers following files, so that you can write settings only
 
 ## Apply patch
 - If you install dotfiles to the environment without git, use another script to get the update.
+- Requires mise to be installed.
 
 ```
 bash bin/apply_patch.sh
@@ -50,4 +45,3 @@ bash bin/apply_patch.sh
 ## Development
 - Just `git clone` as usual
 - CI pipeline checks `init.sh` without installing package
-
