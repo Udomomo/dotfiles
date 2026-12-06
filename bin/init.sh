@@ -24,7 +24,7 @@ download() {
 link() {
   (
     cd "$REPOSITORY_PATH"
-    mise dotfiles apply
+    mise dotfiles apply --force
   )
 }
 

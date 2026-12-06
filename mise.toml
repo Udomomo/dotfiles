@@ -7,10 +7,10 @@ self_update.minimum_release_age = "3d"
 
 [dotfiles]
 "~/.config/mise/config.toml" = { source = "mise.toml" }
-"~/.zshrc" = {}
-"~/.gitconfig" = {}
-"~/.tigrc" = {}
-"~/.tmux.conf" = {}
+"~/.zshrc" = { source = ".zshrc" }
+"~/.gitconfig" = { source = ".gitconfig" }
+"~/.tigrc" = { source = ".tigrc" }
+"~/.tmux.conf" = { source = ".tmux.conf" }
 "~/.config/wezterm/wezterm.lua" = { source = "wezterm.lua" }
 "~/.config/karabiner" = { source = "karabiner" }
 "~/.config/nvim" = { source = "nvim" }
