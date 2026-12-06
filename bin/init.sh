@@ -3,6 +3,7 @@ set -eu
 
 REMOTE_REPO="https://github.com/Udomomo/dotfiles"
 DOTFILE_PATH="$HOME/dotfiles"
+REPOSITORY_PATH=""
 
 is_exists() {
   which "$1" >/dev/null 2>&1
@@ -16,11 +17,15 @@ download() {
   elif is_exists "wget"; then
     wget -O - "$tarball"
   fi | tar -xv
+  mkdir -p "$DOTFILE_PATH"
   mv dotfiles-master/* "$DOTFILE_PATH"
 }
 
 link() {
-  mise dotfiles apply
+  (
+    cd "$REPOSITORY_PATH"
+    mise dotfiles apply
+  )
 }
 
 install_mise() {
@@ -42,19 +47,19 @@ homebrew() {
 }
 
 deploy() {
-  cd `dirname $0`
+  cd "$(dirname "$0")"
   # Skip download if already cloned dotfiles repo via git command
   if [ -d "../.git" ]; then
     cd ../
-    install_mise
-    link
-    homebrew
+    REPOSITORY_PATH="$PWD"
   else
     download
-    install_mise
-    link
-    homebrew
+    REPOSITORY_PATH="$DOTFILE_PATH"
   fi
+
+  install_mise
+  link
+  homebrew
 }
 
 deploy

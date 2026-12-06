@@ -25,7 +25,7 @@ bash init.sh
 - Apply dotfiles with `mise dotfiles apply` (or `mise dotfiles apply <target path>` for specific files).
 - Apply environment variables with `mise env`.
 
-The mise file is located at `mise/config.toml`.
+The project mise configuration is located at `mise.toml` in the repository root.
 
 
 ## environment specific file

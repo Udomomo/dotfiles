@@ -15,4 +15,29 @@ jobs:
         uses: actions/checkout@v3
       - name: Init
         run: bash bin/init.sh
+      - name: Apply patch script
+        if: github.ref == 'refs/heads/master'
+        run: |
+          printf '\n<!-- apply_patch.sh CI fixture -->\n' >> README.md
+          grep -q 'apply_patch.sh CI fixture' README.md
+          bash bin/apply_patch.sh
+          if grep -q 'apply_patch.sh CI fixture' README.md; then
+            echo 'apply_patch.sh did not restore README.md'
+            exit 1
+          fi
+          git diff --exit-code -- README.md
 
+  apply_without_checkout:
+    name: Apply dotfiles without checkout
+    runs-on: macos-latest
+    steps:
+      - name: Download installer
+        run: |
+          mkdir -p "$RUNNER_TEMP/no-repository"
+          curl -fsSL https://dotfiles.udomomo.dev -o "$RUNNER_TEMP/no-repository/init.sh"
+      - name: Run installer without a repository
+        run: |
+          cd "$RUNNER_TEMP/no-repository"
+          bash ./init.sh
+          test -f "$HOME/dotfiles/mise.toml"
+          test -L "$HOME/.config/mise/config.toml"
