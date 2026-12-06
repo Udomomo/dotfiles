@@ -18,6 +18,7 @@ download() {
     wget -O - "$tarball"
   fi | tar -xv
   mkdir -p "$DOTFILE_PATH"
+  shopt -s dotglob
   mv dotfiles-master/* "$DOTFILE_PATH"
 }
 
