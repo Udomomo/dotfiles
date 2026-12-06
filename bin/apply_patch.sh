@@ -32,9 +32,8 @@ apply_patch() {
 }
 
 link() {
-  make link
+  mise dotfiles apply
 }
 
 apply_patch
 link
-
