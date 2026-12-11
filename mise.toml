@@ -18,6 +18,7 @@ self_update.minimum_release_age = "3d"
 [env]
 GOPATH = "{{env.HOME}}"
 _.path = [
+  "~/.local/share/mise/shims",
   "/opt/homebrew/opt/curl/bin",
   "~/bin",
   "/opt/homebrew/bin",
