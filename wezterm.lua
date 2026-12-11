@@ -27,7 +27,6 @@ config.show_close_tab_button_in_tabs = false
 -- 更新通知
 config.check_for_updates = true
 config.check_for_updates_interval_seconds = 86400
-config.show_update_window = true -- 新バージョン検出時に通知ウィンドウを表示
 
 -- ベル音をオフにする
 config.audible_bell = "Disabled"
