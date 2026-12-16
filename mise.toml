@@ -26,6 +26,9 @@ _.path = [
   "/usr/local/bin",  
 ]
 
+[tools]
+prek = "0.6"
+
 [bootstrap.packages]
 "brew:git" = "latest"
 "brew:awscli" = "latest"
